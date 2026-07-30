@@ -1,0 +1,3 @@
+import { NextResponse } from "next/server";
+const frames=[60,300,600,900,1800,3600];
+export function GET(){const now=Math.floor(Date.now()/1000);return NextResponse.json({asset:{symbol:"PULSE",synthetic:true},server_now:new Date().toISOString(),markets:frames.map(timeframe_sec=>{const open=now-now%timeframe_sec;const lock=timeframe_sec<=60?2:timeframe_sec<=600?3:5;return{id:`PULSE-${timeframe_sec}-${open}`,timeframe_sec,open_at:new Date(open*1000).toISOString(),lock_at:new Date((open+timeframe_sec-lock)*1000).toISOString(),settle_at:new Date((open+timeframe_sec)*1000).toISOString(),status:now>=open+timeframe_sec-lock?"LOCKED":"OPEN",ruleset_hash:"PULSE_FAIR_V1"}})})}
